@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ML Guide Assistant</string>
+    <string name="accessibility_service_description">This service helps guide you through using apps by detecting what\'s on your screen.</string>
+    <string name="enable_accessibility">Enable Accessibility Service</string>
+    <string name="enable_overlay">Enable Overlay Permission</string>
+    <string name="start_guidance">Start Guidance</string>
+    <string name="stop_guidance">Stop Guidance</string>
+    <string name="status_active">Status: Active</string>
+    <string name="status_inactive">Status: Inactive</string>
+    <string name="guide_twitter_open">Opening Twitter (X)...</string>
+    <string name="guide_twitter_post">Let me guide you to post on Twitter</string>
+    <string name="guide_twitter_like">Let me guide you to like a post</string>
+    <string name="guide_twitter_chat">Let me guide you to chat on Twitter</string>
+    <string name="guide_whatsapp_send">Let me guide you to send a WhatsApp message</string>
+    <string name="guide_whatsapp_group">Let me guide you to create a WhatsApp group</string>
+    <string name="guide_whatsapp_status">Let me guide you to post WhatsApp status</string>
+    <string name="guide_instagram_post">Let me guide you to post on Instagram</string>
+    <string name="guide_instagram_story">Let me guide you to create Instagram story</string>
+</resources>
+

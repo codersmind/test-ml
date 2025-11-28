@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ML Guide Assistant"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/status_inactive"
+        android:textSize="18sp"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnEnableAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/enable_accessibility"
+        android:layout_marginBottom="16dp"
+        android:padding="16dp" />
+
+    <Button
+        android:id="@+id/btnEnableOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/enable_overlay"
+        android:layout_marginBottom="16dp"
+        android:padding="16dp" />
+
+    <Button
+        android:id="@+id/btnStartGuidance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/start_guidance"
+        android:layout_marginBottom="16dp"
+        android:padding="16dp"
+        android:enabled="false" />
+
+    <Button
+        android:id="@+id/btnStopGuidance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/stop_guidance"
+        android:layout_marginBottom="16dp"
+        android:padding="16dp"
+        android:enabled="false" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quick Actions:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuideTwitter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guide: Post on Twitter"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuideFacebook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guide: Post on Facebook"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuideWhatsApp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guide: Send WhatsApp Message"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuideInstagram"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guide: Post on Instagram"
+        android:layout_marginBottom="8dp" />
+
+</LinearLayout>
+
+</ScrollView>
+
