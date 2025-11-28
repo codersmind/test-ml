@@ -2,14 +2,9 @@ package com.mlguide.app.ml
 
 import android.content.Context
 import org.tensorflow.lite.Interpreter
-import org.tensorflow.lite.support.common.FileUtil
-import java.io.File
+import java.io.FileInputStream
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
-import java.nio.file.Files
-import java.nio.file.StandardOpenOption
-import kotlin.math.exp
-import kotlin.math.max
 
 /**
  * Mobile-optimized Gemma 2B or similar small transformer model wrapper
@@ -25,7 +20,7 @@ class MobileGemmaModel(context: Context) {
     private val reverseVocabulary = mutableMapOf<Int, String>()
     
     // Intent labels
-    enum class IntentLabel(val id: Int, val label: String) {
+    enum class IntentLabel(val id: Int, val label: String) : java.io.Serializable {
         OPEN_TWITTER(0, "open_twitter"),
         POST_TWITTER(1, "post_twitter"),
         LIKE_TWITTER(2, "like_twitter"),
@@ -144,6 +139,12 @@ class MobileGemmaModel(context: Context) {
         return tokens.take(MAX_SEQUENCE_LENGTH).toIntArray()
     }
     
+    private var modelTrainer: ModelTrainer? = null
+    
+    fun setModelTrainer(trainer: ModelTrainer) {
+        this.modelTrainer = trainer
+    }
+    
     /**
      * Predict intent from text input
      */
@@ -162,6 +163,16 @@ class MobileGemmaModel(context: Context) {
             }
         }
         
+        // First check for custom user-trained intents
+        modelTrainer?.let { trainer ->
+            val customResult = trainer.predictCustomIntent(combinedText, currentPackage)
+            if (customResult != null) {
+                // Return a special label for custom intents
+                // We'll handle this in getGuidanceSteps
+                return IntentLabel.UNKNOWN // Will be handled specially
+            }
+        }
+        
         // If model is loaded, use it
         interpreter?.let { model ->
             return predictWithModel(combinedText, model)
@@ -169,6 +180,26 @@ class MobileGemmaModel(context: Context) {
         
         // Fallback to rule-based prediction
         return predictWithRules(combinedText, currentPackage)
+    }
+    
+    /**
+     * Get guidance steps - checks for custom user guides first
+     */
+    fun getGuidanceStepsWithCustom(
+        intent: IntentLabel,
+        screenText: String,
+        currentPackage: String?
+    ): List<String> {
+        // Check for custom user guides first
+        modelTrainer?.let { trainer ->
+            val customResult = trainer.predictCustomIntent(screenText, currentPackage)
+            if (customResult != null) {
+                return customResult.second // Return custom steps
+            }
+        }
+        
+        // Use built-in guidance
+        return getGuidanceSteps(intent)
     }
     
     /**

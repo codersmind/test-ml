@@ -65,7 +65,8 @@ class GuidanceOverlayService : Service() {
             val classifier = AppDetectionService.instance?.getIntentClassifier()
             classifier?.let {
                 val intent = it.classifyIntent(packageName, screenText)
-                val steps = it.getGuidanceSteps(intent)
+                // Check for custom guides first, then fallback to built-in
+                val steps = it.getGuidanceSteps(intent, screenText, packageName)
                 showGuidance(intent, steps)
             }
         }

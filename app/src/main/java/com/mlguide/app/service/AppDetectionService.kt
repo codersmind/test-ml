@@ -93,5 +93,7 @@ class AppDetectionService : AccessibilityService() {
 
     fun getCurrentPackage(): String? = currentPackage
     fun getIntentClassifier(): IntentClassifier? = intentClassifier
+    
+    fun getScreenText(): String = lastScreenText
 }
 

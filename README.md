@@ -13,6 +13,9 @@ An offline mobile app that uses ML (Gemma 2B or similar small model) to guide us
 - 💬 **WhatsApp Support**: Guide for sending messages, creating groups, posting status
 - 📷 **Instagram Support**: Guide for posting photos, stories, liking, and messaging
 - 🎨 **Overlay UI**: Non-intrusive overlay that shows guidance on top of other apps
+- 🧠 **User Training**: **NEW!** Users can create custom guides and train the AI model directly from the app
+- 📚 **Custom Guides**: Create step-by-step guides for any app action, and the AI learns from them
+- ☁️ **Cloud Sync** (OPTIONAL - FREE): Optional sharing of training data - **app works 100% offline without it**
 
 ## Supported Actions
 
@@ -40,6 +43,41 @@ An offline mobile app that uses ML (Gemma 2B or similar small model) to guide us
 - Create stories
 - Like posts
 - Send direct messages
+
+## 🆕 User Training Feature
+
+### Create Custom Guides
+Users can now train the AI by creating custom guides:
+
+1. **Tap "Create Custom Guide"** in the app
+2. **Enter what you want to guide** (e.g., "How to make WhatsApp status post")
+3. **Add step-by-step instructions**
+4. **Save** - The AI learns from your guide!
+
+### How It Works
+- When you create a guide, the AI automatically:
+  - Saves your guide as training data
+  - Generates text variations for better learning
+  - Uses your guide when users need help with that action
+  - Improves over time as more users create guides
+
+### Example
+**User creates guide:**
+- Intent: "How to make WhatsApp status post"
+- Steps:
+  1. Open WhatsApp
+  2. Tap Status tab
+  3. Tap + icon
+  4. Take photo or select from gallery
+  5. Add text/stickers
+  6. Tap Send
+
+**Result:** AI now automatically shows this guide when users need help with WhatsApp status!
+
+### View Your Guides
+- Tap "My Custom Guides" to see all guides you've created
+- Edit or delete guides anytime
+- Your guides are stored locally and used for AI training
 
 ## Project Structure
 
@@ -278,10 +316,12 @@ Feel free to submit issues and enhancement requests!
 
 ## Notes
 
-- The app works completely offline - no internet required
-- Privacy-focused: all processing happens on-device
-- No data collection or tracking
-- Open source and customizable
+- ✅ **100% Offline** - The app works completely offline - no internet required
+- ✅ **100% Free** - No paid services, no subscriptions, no in-app purchases
+- ✅ **Privacy-focused** - All processing happens on-device
+- ✅ **No data collection** - No tracking, all data stored locally
+- ✅ **Cloud sync optional** - Disabled by default, can use free services if desired
+- ✅ **Open source** - Completely customizable
 
 ---
 

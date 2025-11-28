@@ -15,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.mlguide.app.ml.MobileGemmaModel
 import com.mlguide.app.service.AppDetectionService
 import com.mlguide.app.service.GuidanceOverlayService
+import com.mlguide.app.ui.CreateGuideActivity
+import com.mlguide.app.ui.MyGuidesActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,6 +29,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnGuideFacebook: Button
     private lateinit var btnGuideWhatsApp: Button
     private lateinit var btnGuideInstagram: Button
+    private lateinit var btnCreateGuide: Button
+    private lateinit var btnMyGuides: Button
 
     private var isGuidanceActive = false
 
@@ -49,6 +53,8 @@ class MainActivity : AppCompatActivity() {
         btnGuideFacebook = findViewById(R.id.btnGuideFacebook)
         btnGuideWhatsApp = findViewById(R.id.btnGuideWhatsApp)
         btnGuideInstagram = findViewById(R.id.btnGuideInstagram)
+        btnCreateGuide = findViewById(R.id.btnCreateGuide)
+        btnMyGuides = findViewById(R.id.btnMyGuides)
     }
 
     private fun setupClickListeners() {
@@ -82,6 +88,16 @@ class MainActivity : AppCompatActivity() {
 
         btnGuideInstagram.setOnClickListener {
             showInstagramGuidance()
+        }
+
+        btnCreateGuide.setOnClickListener {
+            val intent = Intent(this, CreateGuideActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnMyGuides.setOnClickListener {
+            val intent = Intent(this, MyGuidesActivity::class.java)
+            startActivity(intent)
         }
     }
 

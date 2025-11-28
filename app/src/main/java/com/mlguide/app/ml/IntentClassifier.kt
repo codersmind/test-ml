@@ -8,6 +8,11 @@ import android.content.Context
 class IntentClassifier(context: Context) {
     
     private val gemmaModel = MobileGemmaModel(context)
+    private val modelTrainer = ModelTrainer(context)
+    
+    init {
+        gemmaModel.setModelTrainer(modelTrainer)
+    }
     
     // App package names we can guide
     private val supportedApps = mapOf(
@@ -50,9 +55,16 @@ class IntentClassifier(context: Context) {
     }
     
     /**
-     * Get guidance steps for intent
+     * Get guidance steps for intent (checks custom guides first)
      */
-    fun getGuidanceSteps(intent: MobileGemmaModel.IntentLabel): List<String> {
+    fun getGuidanceSteps(
+        intent: MobileGemmaModel.IntentLabel,
+        screenText: String? = null,
+        currentPackage: String? = null
+    ): List<String> {
+        if (screenText != null && currentPackage != null) {
+            return gemmaModel.getGuidanceStepsWithCustom(intent, screenText, currentPackage)
+        }
         return gemmaModel.getGuidanceSteps(intent)
     }
     

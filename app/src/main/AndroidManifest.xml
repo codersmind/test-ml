@@ -3,11 +3,15 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Required permissions -->
+    <!-- INTERNET is optional - only needed if cloud sync is enabled (disabled by default) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"
         tools:ignore="ProtectedPermissions" />
+    
+    <!-- Android 14+ foreground service type -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
         android:allowBackup="true"
@@ -29,6 +33,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Create Guide Activity -->
+        <activity
+            android:name=".ui.CreateGuideActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MLGuideApp"
+            android:label="Create Custom Guide" />
+
+        <!-- My Guides Activity -->
+        <activity
+            android:name=".ui.MyGuidesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MLGuideApp"
+            android:label="My Custom Guides" />
 
         <!-- Accessibility Service -->
         <service

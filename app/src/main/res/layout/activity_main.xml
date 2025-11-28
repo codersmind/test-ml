@@ -96,6 +96,31 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Guide: Post on Instagram"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Train AI:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnCreateGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="➕ Create Custom Guide"
+        android:backgroundTint="#2196F3"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnMyGuides"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📚 My Custom Guides"
         android:layout_marginBottom="8dp" />
 
 </LinearLayout>

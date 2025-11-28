@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Custom Guide"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvCurrentApp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Current App: Detecting..."
+            android:textSize="14sp"
+            android:textColor="#666"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="What do you want to guide?"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etIntentText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g., How to make WhatsApp status post"
+            android:inputType="text"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@android:drawable/edit_text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Step-by-step instructions:"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:id="@+id/llSteps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etStep1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Step 1"
+                android:inputType="text"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="@android:drawable/edit_text" />
+
+            <EditText
+                android:id="@+id/etStep2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Step 2"
+                android:inputType="text"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="@android:drawable/edit_text" />
+
+            <EditText
+                android:id="@+id/etStep3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Step 3"
+                android:inputType="text"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="@android:drawable/edit_text" />
+
+            <EditText
+                android:id="@+id/etStep4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Step 4"
+                android:inputType="text"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="@android:drawable/edit_text" />
+
+            <EditText
+                android:id="@+id/etStep5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Step 5"
+                android:inputType="text"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:background="@android:drawable/edit_text" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnAddStep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="+ Add More Steps"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save & Train AI"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💡 Tip: The AI will learn from your guide and automatically show it when users need help with this action!"
+            android:textSize="12sp"
+            android:textColor="#666"
+            android:padding="8dp"
+            android:background="#E3F2FD" />
+
+    </LinearLayout>
+
+</ScrollView>
+
